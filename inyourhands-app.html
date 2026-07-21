@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>In Your Hands</title>
+<style>
+:root {
+  --petrol:#1e3d4f;
+  --petrol-mid:#2d5568;
+  --petrol-light:#3a6b82;
+  --terra:#c17a52;
+  --terra-light:#d4956f;
+  --terra-pale:#f0e4d8;
+  --warm:#f0ebe3;
+  --warm-mid:#e8e0d5;
+  --warm-dark:#d8cfc3;
+  --text:#1e3d4f;
+  --text-mid:#3a5060;
+  --text-light:#6a8090;
+  --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:Georgia,serif;background:var(--warm);color:var(--text);line-height:1.7;min-height:100vh;}
+.screen{display:none;min-height:100vh;}
+.screen.active{display:flex;flex-direction:column;}
+
+/* ── LANDING ── */
+#screen-landing{background:var(--petrol);color:var(--warm);align-items:center;justify-content:center;text-align:center;padding:48px 24px;position:relative;}
+#screen-landing::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 60% 20%, rgba(193,122,82,.15) 0%, transparent 60%);pointer-events:none;}
+.eyebrow{font-family:-apple-system,sans-serif;font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--terra-light);margin-bottom:24px;}
+.landing-title{font-size:clamp(36px,7vw,64px);font-weight:400;line-height:1.15;max-width:480px;margin:0 auto 14px;letter-spacing:-.5px;}
+.landing-sub{font-size:17px;color:rgba(240,235,227,.6);font-style:italic;max-width:380px;margin:0 auto 48px;line-height:1.8;}
+.landing-actions{display:flex;flex-direction:column;gap:12px;max-width:280px;margin:0 auto;}
+.btn-prim{padding:15px 24px;background:var(--terra);color:var(--warm);border:none;border-radius:12px;font-family:-apple-system,sans-serif;font-size:15px;cursor:pointer;letter-spacing:.2px;transition:background .15s;}
+.btn-prim:hover{background:var(--terra-light);}
+.divider-or{font-family:-apple-system,sans-serif;font-size:12px;color:rgba(240,235,227,.3);letter-spacing:1px;}
+.join-row{display:flex;gap:8px;}
+.join-input{flex:1;padding:13px 12px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12);border-radius:12px;color:var(--warm);font-family:-apple-system,sans-serif;font-size:15px;letter-spacing:4px;text-align:center;text-transform:uppercase;transition:border-color .15s;}
+.join-input::placeholder{color:rgba(240,235,227,.25);letter-spacing:1px;text-transform:none;}
+.join-input:focus{outline:none;border-color:var(--terra);}
+.join-go{padding:13px 16px;background:none;border:1.5px solid rgba(255,255,255,.12);border-radius:12px;color:rgba(240,235,227,.5);font-size:18px;cursor:pointer;transition:all .15s;}
+.join-go:hover{border-color:var(--terra);color:var(--warm);}
+.lang-toggle{display:flex;gap:6px;justify-content:center;margin-bottom:28px;}
+.lang-btn{font-family:-apple-system,sans-serif;font-size:11px;padding:5px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.15);color:rgba(240,235,227,.4);cursor:pointer;background:none;transition:all .15s;letter-spacing:.5px;}
+.lang-btn.active{background:rgba(193,122,82,.2);color:var(--terra-light);border-color:rgba(193,122,82,.4);}
+
+/* ── SETUP ── */
+.setup-wrap{background:var(--warm);flex:1;display:flex;align-items:center;justify-content:center;padding:40px 24px;}
+.setup-card{background:var(--white);border:1px solid var(--warm-dark);border-radius:20px;padding:40px;max-width:420px;width:100%;box-shadow:0 8px 40px rgba(30,61,79,.08);}
+.back-link{font-family:-apple-system,sans-serif;font-size:13px;color:var(--text-light);cursor:pointer;margin-bottom:24px;display:inline-flex;align-items:center;gap:6px;transition:color .15s;}
+.back-link:hover{color:var(--text);}
+.setup-kicker{font-family:-apple-system,sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--terra);margin-bottom:8px;}
+.setup-card h2{font-size:24px;font-weight:400;margin-bottom:8px;color:var(--petrol);}
+.setup-card>p{font-size:14px;color:var(--text-light);font-style:italic;margin-bottom:28px;line-height:1.7;}
+.field-label{font-family:-apple-system,sans-serif;font-size:11px;color:var(--text-light);margin-bottom:5px;display:block;letter-spacing:.3px;}
+.field-input{width:100%;padding:13px 16px;border:1.5px solid var(--warm-dark);border-radius:10px;font-family:Georgia,serif;font-size:15px;color:var(--text);background:var(--warm);margin-bottom:18px;transition:border-color .15s;}
+.field-input:focus{outline:none;border-color:var(--terra);background:white;}
+.field-input::placeholder{color:var(--warm-dark);}
+.btn-full{width:100%;padding:15px;background:var(--petrol);color:var(--warm);border:none;border-radius:12px;font-family:-apple-system,sans-serif;font-size:15px;cursor:pointer;transition:background .15s;}
+.btn-full:hover{background:var(--petrol-mid);}
+
+/* ── APP HEADER ── */
+.app-header{background:var(--petrol);color:var(--warm);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;gap:12px;box-shadow:0 2px 12px rgba(0,0,0,.2);}
+.app-header-left{min-width:0;}
+.app-header-title{font-size:15px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--warm);}
+.app-header-sub{font-family:-apple-system,sans-serif;font-size:11px;color:rgba(240,235,227,.45);margin-top:1px;}
+.header-right{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.presence-bar{display:flex;align-items:center;gap:4px;}
+.pres-avatar{width:30px;height:30px;border-radius:50%;color:white;font-family:-apple-system,sans-serif;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.2);position:relative;flex-shrink:0;}
+.pres-avatar .dot{position:absolute;bottom:0;right:0;width:8px;height:8px;border-radius:50%;background:#5DC87A;border:2px solid var(--petrol);}
+.code-pill{font-family:-apple-system,sans-serif;font-size:12px;background:rgba(255,255,255,.08);padding:5px 12px;border-radius:20px;letter-spacing:3px;cursor:pointer;display:flex;align-items:center;gap:5px;transition:background .15s;}
+.code-pill:hover{background:rgba(255,255,255,.15);}
+.code-pill-label{font-size:9px;color:rgba(240,235,227,.4);letter-spacing:1px;font-family:-apple-system,sans-serif;}
+
+/* ── TABS ── */
+.view-tabs{background:white;border-bottom:1px solid var(--warm-dark);display:flex;flex-shrink:0;}
+.vtab{padding:12px 22px;font-family:-apple-system,sans-serif;font-size:13px;color:var(--text-light);border-bottom:2.5px solid transparent;cursor:pointer;white-space:nowrap;transition:all .15s;}
+.vtab:hover{color:var(--text);}
+.vtab.active{color:var(--petrol);border-bottom-color:var(--terra);font-weight:600;}
+
+/* ── PROCESS BAR ── */
+.process-bar{background:white;border-bottom:1px solid var(--warm-dark);display:flex;align-items:center;padding:0 16px;overflow-x:auto;scrollbar-width:none;flex-shrink:0;}
+.process-bar::-webkit-scrollbar{display:none;}
+.pb-step{display:flex;align-items:center;gap:7px;padding:13px 8px;cursor:pointer;white-space:nowrap;border-bottom:2.5px solid transparent;font-family:-apple-system,sans-serif;font-size:12px;color:var(--text-light);transition:all .15s;}
+.pb-step.active{color:var(--petrol);border-bottom-color:var(--terra);}
+.pb-num{width:20px;height:20px;border-radius:50%;background:var(--warm-mid);color:var(--text-light);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s;}
+.pb-step.active .pb-num{background:var(--terra);color:white;}
+.pb-sep{color:var(--warm-dark);font-size:10px;padding:0 2px;}
+.pb-badge{background:var(--terra);color:white;font-size:10px;border-radius:10px;padding:1px 6px;font-weight:700;opacity:0;transition:opacity .2s;}
+.pb-badge.on{opacity:1;}
+
+.scroll-body{flex:1;overflow-y:auto;padding:32px 20px 80px;max-width:860px;margin:0 auto;width:100%;}
+
+/* ── STAGE HEAD ── */
+.stage-head{margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--warm-dark);}
+.stage-kicker{font-family:-apple-system,sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--terra);margin-bottom:6px;}
+.stage-head h2{font-size:26px;font-weight:400;margin-bottom:6px;color:var(--petrol);}
+.stage-head p{font-size:15px;color:var(--text-light);font-style:italic;max-width:500px;}
+.stage-mode-hint{font-family:-apple-system,sans-serif;font-size:12px;color:var(--terra);background:var(--terra-pale);display:inline-block;padding:5px 14px;border-radius:20px;margin-top:12px;}
+
+/* ── TEXT CARDS ── */
+.text-card-grid{display:flex;flex-direction:column;gap:8px;margin-bottom:32px;}
+.text-card{background:white;border:1.5px solid var(--warm-dark);border-radius:14px;overflow:hidden;transition:border-color .2s,box-shadow .2s;}
+.text-card:hover{box-shadow:0 4px 16px rgba(30,61,79,.07);}
+.text-card.answered{border-color:var(--terra);border-left:4px solid var(--terra);}
+.text-card.other-typing{border-color:var(--petrol-light);background:#F0F6FA;}
+.text-card-header{display:flex;align-items:flex-start;gap:14px;padding:16px 20px;cursor:pointer;}
+.text-card-icon{width:30px;height:30px;border-radius:50%;background:var(--warm-mid);color:var(--text-light);display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px;transition:all .15s;}
+.text-card.answered .text-card-icon{background:var(--terra);color:white;}
+.text-card-main{flex:1;min-width:0;}
+.text-card-q{font-size:15px;line-height:1.45;color:var(--petrol);}
+.text-card-sub-q{font-size:12px;font-family:-apple-system,sans-serif;color:var(--text-light);margin-top:2px;}
+.text-card-preview{font-family:-apple-system,sans-serif;font-size:12px;color:var(--text-mid);margin-top:6px;font-style:italic;background:var(--warm);border-radius:6px;padding:6px 10px;border-left:2px solid var(--terra);}
+/* OTHER ANSWERS shown directly on card */
+.others-on-card{margin-top:8px;display:flex;flex-direction:column;gap:4px;}
+.other-answer-row{display:flex;gap:8px;align-items:flex-start;background:var(--warm);border-radius:8px;padding:7px 10px;}
+.other-avatar-sm{width:20px;height:20px;border-radius:50%;color:white;font-family:-apple-system,sans-serif;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.other-answer-text{font-family:-apple-system,sans-serif;font-size:12px;color:var(--text-mid);line-height:1.5;}
+.other-answer-name{font-weight:600;color:var(--petrol-mid);font-size:11px;}
+.typing-indicator{font-family:-apple-system,sans-serif;font-size:11px;color:var(--petrol-light);margin-top:6px;display:flex;align-items:center;gap:5px;}
+.typing-dots{display:inline-flex;gap:2px;}
+.typing-dots span{width:4px;height:4px;border-radius:50%;background:var(--petrol-light);animation:bounce 1.2s infinite;}
+.typing-dots span:nth-child(2){animation-delay:.2s;}
+.typing-dots span:nth-child(3){animation-delay:.4s;}
+@keyframes bounce{0%,80%,100%{transform:translateY(0);}40%{transform:translateY(-4px);}}
+.text-card-chevron{color:var(--warm-dark);font-size:11px;flex-shrink:0;transition:transform .2s;margin-top:3px;}
+.text-card.open .text-card-chevron{transform:rotate(180deg);}
+.text-card-body{display:none;padding:0 20px 20px;border-top:1px solid var(--warm-mid);}
+.text-card.open .text-card-body{display:block;}
+.text-card-textarea{width:100%;margin-top:14px;padding:13px 16px;border:1.5px solid var(--warm-dark);border-radius:10px;font-family:Georgia,serif;font-size:14px;color:var(--text);background:var(--warm);line-height:1.8;resize:vertical;min-height:100px;transition:border-color .15s;}
+.text-card-textarea:focus{outline:none;border-color:var(--terra);background:white;}
+.text-card-textarea::placeholder{color:var(--warm-dark);font-style:italic;}
+.text-card-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px;}
+.tc-save{padding:9px 20px;background:var(--petrol);color:var(--warm);border:none;border-radius:8px;font-family:-apple-system,sans-serif;font-size:13px;cursor:pointer;transition:background .15s;}
+.tc-save:hover{background:var(--petrol-mid);}
+.tc-cancel{padding:9px 14px;background:none;border:1.5px solid var(--warm-dark);border-radius:8px;font-family:-apple-system,sans-serif;font-size:13px;color:var(--text-light);cursor:pointer;}
+
+/* ── CHECK CARDS ── */
+.check-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:32px;}
+.check-card{background:white;border:1.5px solid var(--warm-dark);border-radius:14px;padding:18px 16px 16px;cursor:pointer;transition:all .2s;position:relative;user-select:none;}
+.check-card:hover{border-color:var(--petrol-light);box-shadow:0 4px 16px rgba(30,61,79,.08);transform:translateY(-2px);}
+.check-card.mine{background:var(--terra-pale);border-color:var(--terra);}
+.check-card.others-selected{border-color:var(--petrol-light);background:#f0f6fa;}
+.check-card.just-changed{animation:cardPop .35s ease;}
+@keyframes cardPop{0%{transform:scale(1);}50%{transform:scale(1.04);}100%{transform:scale(1);}}
+.check-card-title{font-size:14px;line-height:1.5;padding-right:24px;color:var(--petrol);}
+.check-card-sub{font-family:-apple-system,sans-serif;font-size:11px;color:var(--text-light);margin-top:5px;line-height:1.5;}
+.check-card-check{position:absolute;top:12px;right:12px;width:20px;height:20px;border-radius:50%;background:var(--terra);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;}
+.check-card.mine .check-card-check{opacity:1;}
+.check-card-check svg{width:10px;height:10px;fill:none;stroke:white;stroke-width:2.5;}
+.card-owners{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px;}
+.owner-pill{font-family:-apple-system,sans-serif;font-size:10px;background:rgba(30,61,79,.08);border-radius:10px;padding:2px 8px;color:var(--text-mid);}
+.owner-pill.me{background:var(--terra);color:white;}
+
+/* ── STAGE NAV ── */
+.stage-nav{display:flex;justify-content:space-between;margin-top:16px;}
+.snav{font-family:-apple-system,sans-serif;font-size:13px;padding:11px 20px;border-radius:10px;border:1.5px solid var(--warm-dark);background:white;color:var(--text-mid);cursor:pointer;transition:all .15s;}
+.snav:hover{border-color:var(--petrol-light);color:var(--petrol);}
+.snav.primary{background:var(--petrol);color:var(--warm);border-color:var(--petrol);}
+.snav.primary:hover{background:var(--petrol-mid);}
+.snav:disabled{opacity:.3;cursor:default;pointer-events:none;}
+
+/* ── PROGRAMM ── */
+.prog-stats{background:var(--petrol);color:var(--warm);border-radius:16px;padding:22px 26px;margin-bottom:28px;display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between;}
+.stat{text-align:center;}
+.stat-n{font-size:28px;font-weight:400;display:block;}
+.stat-l{font-family:-apple-system,sans-serif;font-size:11px;color:rgba(240,235,227,.5);display:block;margin-top:1px;}
+.stat-div{width:1px;height:36px;background:rgba(255,255,255,.1);}
+.invite-btn{font-family:-apple-system,sans-serif;font-size:13px;padding:10px 18px;background:var(--terra);color:white;border:none;border-radius:10px;cursor:pointer;transition:background .15s;}
+.invite-btn:hover{background:var(--terra-light);}
+.people-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
+.person-chip{display:flex;align-items:center;gap:8px;background:white;border:1.5px solid var(--warm-dark);border-radius:20px;padding:6px 14px 6px 8px;font-family:-apple-system,sans-serif;font-size:13px;color:var(--text);}
+.person-chip.online{border-color:var(--petrol-light);}
+.avatar{width:24px;height:24px;border-radius:50%;color:white;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;font-family:-apple-system,sans-serif;}
+.person-cnt{font-size:11px;color:var(--text-light);margin-left:2px;}
+.online-dot{width:7px;height:7px;border-radius:50%;background:#5DC87A;flex-shrink:0;}
+.prog-section{margin-bottom:28px;}
+.prog-sec-label{font-family:-apple-system,sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--terra);padding-bottom:8px;border-bottom:1px solid var(--warm-dark);margin-bottom:12px;}
+.prog-item{display:flex;align-items:flex-start;gap:14px;padding:12px 0;border-bottom:1px solid var(--warm-mid);}
+.prog-item:last-child{border-bottom:none;}
+.prog-item-text{flex:1;}
+.prog-item-title{font-size:14px;color:var(--petrol);}
+.prog-item-sub{font-family:-apple-system,sans-serif;font-size:11px;color:var(--text-light);margin-top:2px;}
+.prog-pills{display:flex;gap:4px;flex-wrap:wrap;padding-top:2px;}
+.prog-pill{font-family:-apple-system,sans-serif;font-size:11px;background:var(--warm-mid);border-radius:10px;padding:3px 10px;color:var(--text-mid);}
+.prog-pill.me{background:var(--terra);color:white;}
+.empty-note{font-family:-apple-system,sans-serif;font-size:14px;color:var(--text-light);font-style:italic;text-align:center;padding:48px 0;}
+.sec-label{font-family:-apple-system,sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--text-light);margin-bottom:12px;}
+
+/* ── AUSWERTUNG ── */
+.aus-section{margin-bottom:36px;}
+.aus-sec-label{font-family:-apple-system,sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--terra);padding-bottom:8px;border-bottom:1px solid var(--warm-dark);margin-bottom:16px;}
+.aus-item{background:white;border:1px solid var(--warm-dark);border-radius:14px;padding:20px 22px;margin-bottom:10px;}
+.aus-question{font-size:16px;margin-bottom:14px;color:var(--petrol);}
+.aus-answer{display:flex;gap:12px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--warm-mid);}
+.aus-answer:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none;}
+.aus-avatar{width:28px;height:28px;border-radius:50%;color:white;font-family:-apple-system,sans-serif;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.aus-author{font-family:-apple-system,sans-serif;font-size:11px;color:var(--text-light);margin-bottom:4px;}
+.aus-author.me{color:var(--terra);}
+.aus-text{font-size:14px;line-height:1.8;color:var(--text-mid);white-space:pre-wrap;}
+.aus-print-btn{font-family:-apple-system,sans-serif;font-size:13px;padding:10px 20px;background:var(--petrol);color:var(--warm);border:none;border-radius:10px;cursor:pointer;}
+.aus-check-grid{display:flex;flex-wrap:wrap;gap:7px;}
+.aus-check-pill{display:flex;align-items:center;gap:6px;background:white;border:1px solid var(--warm-dark);border-radius:10px;padding:7px 12px;font-family:-apple-system,sans-serif;font-size:12px;color:var(--text);}
+.aus-check-pill .pill-name{font-size:10px;background:var(--terra);color:white;border-radius:10px;padding:2px 7px;}
+.card-desc{font-family:-apple-system,sans-serif;font-size:12px;color:var(--text-light);line-height:1.65;margin-top:6px;}
+.card-body-desc{font-family:-apple-system,sans-serif;font-size:13px;color:var(--text-light);font-style:italic;line-height:1.7;margin-top:14px;padding:10px 14px;background:var(--warm);border-radius:8px;border-left:2px solid var(--terra-pale);}
+.stage-intro{background:white;border:1px solid var(--warm-dark);border-left:3px solid var(--terra);border-radius:12px;padding:20px 24px;margin-bottom:24px;display:flex;gap:16px;align-items:flex-start;}
+.stage-intro-avatar{width:40px;height:40px;border-radius:50%;background:var(--terra);color:white;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:-apple-system,sans-serif;font-size:14px;font-weight:700;}
+.stage-intro-body{}
+.stage-intro-name{font-family:-apple-system,sans-serif;font-size:11px;color:var(--terra);font-weight:600;letter-spacing:.5px;margin-bottom:5px;}
+.stage-intro-text{font-size:14px;line-height:1.8;color:var(--text-mid);font-style:italic;}
+
+/* ── MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(30,61,79,.7);z-index:300;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(4px);}
+.modal-overlay.open{display:flex;}
+.modal-box{background:white;border-radius:20px;padding:36px;max-width:400px;width:100%;text-align:center;box-shadow:0 24px 64px rgba(0,0,0,.2);}
+.modal-kicker{font-family:-apple-system,sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--terra);margin-bottom:10px;}
+.modal-box h2{font-size:22px;font-weight:400;margin-bottom:8px;color:var(--petrol);}
+.modal-hint{font-family:-apple-system,sans-serif;font-size:13px;color:var(--text-light);margin-bottom:20px;line-height:1.7;}
+.modal-code{font-size:40px;letter-spacing:12px;font-family:-apple-system,sans-serif;font-weight:700;color:var(--petrol);background:var(--warm);border-radius:14px;padding:18px;margin-bottom:8px;cursor:pointer;user-select:all;transition:background .15s;}
+.modal-code:hover{background:var(--terra-pale);}
+.copied{font-family:-apple-system,sans-serif;font-size:12px;color:var(--terra);height:18px;margin-bottom:16px;}
+.modal-close{font-family:-apple-system,sans-serif;font-size:14px;padding:12px 24px;background:var(--petrol);color:var(--warm);border:none;border-radius:12px;cursor:pointer;}
+
+/* ── TOAST & ACTIVITY ── */
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--petrol);color:var(--warm);font-family:-apple-system,sans-serif;font-size:13px;padding:10px 20px;border-radius:20px;opacity:0;transition:all .25s;pointer-events:none;z-index:500;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.activity-feed{position:fixed;bottom:64px;right:16px;display:flex;flex-direction:column;gap:6px;z-index:100;pointer-events:none;max-width:240px;}
+.activity-item{background:var(--petrol);color:var(--warm);font-family:-apple-system,sans-serif;font-size:12px;padding:8px 14px;border-radius:20px;border-left:3px solid var(--terra);animation:slideIn .3s ease, fadeOut .3s ease 2.7s forwards;}
+@keyframes slideIn{from{opacity:0;transform:translateX(20px);}to{opacity:1;transform:translateX(0);}}
+@keyframes fadeOut{from{opacity:1;}to{opacity:0;}}
+</style>
+</head>
+<body>
+
+<!-- LANDING -->
+<div class="screen active" id="screen-landing">
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 24px;text-align:center;position:relative;z-index:1;">
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('de')">Deutsch</button>
+      <button class="lang-btn" onclick="setLang('en')">English</button>
+    </div>
+    <div class="eyebrow">emotionskultur.com</div>
+    <h1 class="landing-title">in your hands</h1>
+    <p class="landing-sub" id="landing-sub">Gemeinsam einen Abschied gestalten, der in guter Erinnerung bleibt.</p>
+    <div class="landing-actions">
+      <button class="btn-prim" onclick="go('screen-create')" id="btn-create">Einen Abschied anlegen</button>
+      <div class="divider-or" id="landing-or">oder mit Code beitreten</div>
+      <div class="join-row">
+        <input class="join-input" id="join-code" placeholder="Code" maxlength="6" oninput="this.value=this.value.toUpperCase()">
+        <button class="join-go" onclick="startJoin()">→</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CREATE -->
+<div class="screen" id="screen-create">
+  <div class="setup-wrap">
+    <div class="setup-card">
+      <span class="back-link" onclick="go('screen-landing')">← <span id="back-create">Zurück</span></span>
+      <div class="setup-kicker" id="create-kicker">Neuen Abschied anlegen</div>
+      <h2 id="create-h2">Für wen ist dieser Abschied?</h2>
+      <p id="create-p">Der Name erscheint für alle Beteiligten, damit klar ist, für wen dieser Abschied gestaltet wird.</p>
+      <label class="field-label" id="lbl-deceased">Name der / des Verstorbenen</label>
+      <input class="field-input" id="c-deceased" placeholder="z.B. Maria Hofmann">
+      <label class="field-label" id="lbl-myname">Dein Name</label>
+      <input class="field-input" id="c-myname" placeholder="Dein Vorname">
+      <button class="btn-full" onclick="createSession()" id="btn-create-go">Anlegen und beginnen →</button>
+    </div>
+  </div>
+</div>
+
+<!-- JOIN -->
+<div class="screen" id="screen-join">
+  <div class="setup-wrap">
+    <div class="setup-card">
+      <span class="back-link" onclick="go('screen-landing')">← <span id="back-join">Zurück</span></span>
+      <div class="setup-kicker" id="join-kicker">Beitreten</div>
+      <h2 id="join-h2">Wer bist du?</h2>
+      <p id="join-p-pre">Du bist dabei beim Abschied für </p>
+      <p><strong id="join-deceased" style="color:var(--petrol)"></strong></p><br>
+      <label class="field-label" id="lbl-joinname">Dein Name</label>
+      <input class="field-input" id="j-myname" placeholder="Dein Vorname">
+      <button class="btn-full" onclick="joinSession()" id="btn-join-go">Beitreten →</button>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="screen" id="screen-app" style="background:var(--warm);">
+  <div class="app-header">
+    <div class="app-header-left">
+      <div class="app-header-title" id="hdr-title">…</div>
+      <div class="app-header-sub" id="hdr-sub"></div>
+    </div>
+    <div class="header-right">
+      <div class="presence-bar" id="presence-bar"></div>
+      <div class="code-pill" onclick="openModal()">
+        <span class="code-pill-label">CODE</span>
+        <span id="hdr-code">——</span>
+      </div>
+    </div>
+  </div>
+  <div class="view-tabs">
+    <div class="vtab active" id="vtab-karten" onclick="switchView('karten')">Karten wählen</div>
+    <div class="vtab" id="vtab-programm" onclick="switchView('programm')">Programm</div>
+    <div class="vtab" id="vtab-auswertung" onclick="switchView('auswertung')">Auswertung</div>
+  </div>
+  <div id="vw-karten" style="display:flex;flex-direction:column;flex:1;overflow:hidden;">
+    <div class="process-bar" id="process-bar"></div>
+    <div class="scroll-body" id="stage-body"></div>
+  </div>
+  <div id="vw-programm" style="display:none;flex:1;overflow-y:auto;"><div class="scroll-body" id="prog-body"></div></div>
+  <div id="vw-auswertung" style="display:none;flex:1;overflow-y:auto;"><div class="scroll-body" id="aus-body"></div></div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <div class="modal-kicker" id="modal-kicker">Einladen</div>
+    <h2 id="modal-h2">Teile diesen Code</h2>
+    <div class="modal-hint" id="modal-hint">Wer auf der Startseite diesen Code eingibt, kann sich eintragen und mitgestalten.</div>
+    <div class="modal-code" id="modal-code" onclick="copyCode()">——</div>
+    <div class="copied" id="copied-msg"></div>
+    <button class="modal-close" onclick="closeModal()" id="modal-close-btn">Schließen</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="activity-feed" id="activity-feed"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey:"AIzaSyDDxLMEw0Z1pSfXOgYEFM7SWNje9SHIwsE",
+  authDomain:"inyourhands-558b7.firebaseapp.com",
+  databaseURL:"https://inyourhands-558b7-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId:"inyourhands-558b7",
+  storageBucket:"inyourhands-558b7.firebasestorage.app",
+  messagingSenderId:"979663195819",
+  appId:"1:979663195819:web:88c866c477266e6f8871ee"
+};
+try{
+  firebase.initializeApp(firebaseConfig);
+}catch(e){
+  alert('Firebase init Fehler: '+e.message);
+}
+const db=firebase.database();
+
+// ── LANGUAGE ──
+let LANG=localStorage.getItem('ihy-lang')||'de';
+const T={
+  de:{landingSub:'Gemeinsam einen Abschied gestalten, der in guter Erinnerung bleibt.',btnCreate:'Einen Abschied anlegen',landingOr:'oder mit Code beitreten',createKicker:'Neuen Abschied anlegen',createH2:'Für wen ist dieser Abschied?',createP:'Der Name erscheint für alle Beteiligten.',lblDeceased:'Name der / des Verstorbenen',lblMyname:'Dein Name',btnCreateGo:'Anlegen und beginnen →',joinKicker:'Beitreten',joinH2:'Wer bist du?',joinPPre:'Du bist dabei beim Abschied für ',lblJoinname:'Dein Name',btnJoinGo:'Beitreten →',hdrSubPre:'Du bist dabei als: ',hdrForPre:'Abschied für ',modalKicker:'Einladen',modalH2:'Teile diesen Code',modalHint:'Wer diesen Code eingibt, kann sich eintragen und mitgestalten.',modalClose:'Schließen',copiedMsg:'Code kopiert ✓',fillBoth:'Bitte beide Felder ausfüllen.',searching:'Suche …',notFound:'Kein Abschied mit diesem Code gefunden.',sessionGone:'Session nicht gefunden.',enterName:'Bitte deinen Namen eingeben.',enterCode:'Bitte einen Code eingeben.',saved:'Gespeichert ✓',removed:'Antwort entfernt.',onlineNow:'Gerade aktiv',participants:'Beteiligte',yourEntries:'Deine Einträge',shareCode:'Code teilen',peopleLabel:'Beteiligte',emptyProg:'Noch keine Einträge. Geh zu „Karten wählen" und wähle Schritte 3–5.',emptyAus:'Noch keine Einträge.',ausTitle:'Abschied für ',ausPrint:'Drucken',summaryLabel:'Auswertung',back:'Zurück',takesOver:'übernimmt',answered:'hat geantwortet',close:'Schließen',saveBtn:'Speichern',me:' (ich)',vtabCards:'Karten wählen',vtabProg:'Programm',vtabAus:'Auswertung'},
+  en:{landingSub:'Shape a farewell together — one that will be remembered with love.',btnCreate:'Create a farewell',landingOr:'or join with a code',createKicker:'New farewell',createH2:'Who is this farewell for?',createP:'The name will appear for all participants.',lblDeceased:'Name of the deceased',lblMyname:'Your name',btnCreateGo:'Create and begin →',joinKicker:'Join',joinH2:'Who are you?',joinPPre:"You're joining the farewell for ",lblJoinname:'Your name',btnJoinGo:'Join →',hdrSubPre:'Joined as: ',hdrForPre:'Farewell for ',modalKicker:'Invite',modalH2:'Share this code',modalHint:'Anyone who enters this code can join and contribute.',modalClose:'Close',copiedMsg:'Code copied ✓',fillBoth:'Please fill in both fields.',searching:'Searching …',notFound:'No farewell found with this code.',sessionGone:'Session not found.',enterName:'Please enter your name.',enterCode:'Please enter a code.',saved:'Saved ✓',removed:'Answer removed.',onlineNow:'Active now',participants:'Participants',yourEntries:'Your entries',shareCode:'Share code',peopleLabel:'Participants',emptyProg:'No entries yet. Go to "Choose cards" and select steps 3–5.',emptyAus:'No entries yet.',ausTitle:'Farewell for ',ausPrint:'Print',summaryLabel:'Summary',back:'Back',takesOver:'will handle',answered:'answered',close:'Close',saveBtn:'Save',me:' (me)',vtabCards:'Choose cards',vtabProg:'Programme',vtabAus:'Summary'}
+};
+const STAGES_DE=[
+  {id:'erinnern',label:'Erinnern',kicker:'Schritt 1 · Frage-Karten',type:'text',title:'Wer war diese Person?',desc:'Schreib auf, was dir einfällt — Erinnerungen, Geschichten, Bilder. Es gibt keine richtigen oder falschen Antworten.',hint:'✦ Frage anklicken und Antwort eingeben',placeholder:'Was fällt dir dazu ein …',
+    intro:'Bevor wir über den Ablauf sprechen, möchte ich kurz innehalten. Diese Person hat gelebt — mit Geschichten, Eigenheiten, Lieblingsmomenten, Menschen, die sie liebte. Die Fragen auf diesen Karten laden dich ein, das sichtbar zu machen: für dich selbst, für die Familie, und für alle, die bei diesem Abschied dabei sein werden. Es muss nicht vollständig sein. Schreib, was kommt.',
+    cards:[
+      {t:'Menschen',s:'Wer war wichtig und besonders?',d:'Wer hat zu ihrem Leben gehört? Familie, Freunde, Nachbarn, Weggefährten — Menschen, die sie geprägt haben, oder für die sie wichtig war.'},
+      {t:'Was machte unsere Beziehung aus?',d:'Denk an gemeinsame Rituale, Gewohnheiten, Momente. Was war einzigartig an eurer Verbindung? Was wirst du vermissen?'},
+      {t:'Interessen, Hobbys, Ferien',d:'Was hat sie gerne gemacht? Womit hat sie ihre Zeit verbracht, wenn sie konnte? Was hat ihr Freude bereitet?'},
+      {t:'Kindheitserinnerungen',d:'Was weißt du über ihre Kindheit? Wo ist sie aufgewachsen, wie war sie als Kind? Was hat sie damals erlebt?'},
+      {t:'Schultage',d:'Welche Schule hat sie besucht? Hatte sie Lieblingslehrer, Freundinnen, besondere Erlebnisse? Was hat sie dort fürs Leben gelernt?'},
+      {t:'Das Lustigste, was ich erinnere …',d:'Lachen ist Teil der Trauer. Welche Geschichte bringt dich zum Lächeln, wenn du an sie denkst? Welcher Moment war typisch für sie?'},
+      {t:'Besondere Momente',s:'Die großen und die kleinen.',d:'Gibt es einen Moment, den du nie vergessen wirst? Manche sind groß und bedeutend, andere klein und beiläufig — beide zählen.'},
+      {t:'Familienerinnerungen',d:'Weihnachten, Geburtstage, Urlaube, alltägliche Abende. Welche Familienmomente sind dir geblieben?'},
+      {t:'Wer war sie / er für andere?',s:'Wer war sie / er für dich?',d:'Wie würden andere sie beschreiben? Was war ihre Rolle — als Mutter, Kollegin, Freundin, Mensch? Und: Wer war sie speziell für dich?'},
+      {t:'Was war wirklich wichtig?',d:'Was hat sie angetrieben? Wofür hat sie sich eingesetzt, wofür geopfert? Was waren ihre tiefsten Werte?'},
+      {t:'Worüber sind wir traurig?',s:'Was hätten wir gerne noch geteilt?',d:'Was bleibt ungesagt? Welches Gespräch wäre noch wichtig gewesen? Was hätten wir gerne noch gemeinsam erlebt oder gehört?'},
+      {t:'Was nehmen wir mit?',s:'Was sollen Menschen erinnern?',d:'Was gibt uns diese Person mit ins Leben? Ein Wert, eine Haltung, eine Geste, ein Satz, der bleibt? Was sollen die Trauernden von heute in zehn Jahren noch wissen?'}
+    ]},
+  {id:'rahmen',label:'Rahmen',kicker:'Schritt 2 · Basis-Karten',type:'text',title:'Den Rahmen klären',desc:'Diese Fragen helfen, die praktischen und atmosphärischen Grundlagen des Abschieds zu gestalten.',hint:'✦ Frage anklicken und Antwort eintragen',placeholder:'Eure Überlegung dazu …',
+    intro:'Jetzt, wo ein Bild von dieser Person entstanden ist, können wir den äußeren Rahmen klären. Nicht als Checkliste — sondern als Einladung. Was braucht dieser Abschied, damit er sich richtig anfühlt? Was würde zu ihr passen? Ihr müsst nicht alles wissen. Schreibt, was ihr denkt — das ist der Anfang.',
+    cards:[
+      {t:'Trauergäste',s:'Wer soll da sein?',d:'Wer soll eingeladen werden? Gibt es Menschen, die besonders benachrichtigt werden sollten — oder solche, bei denen ihr euch unsicher seid?'},
+      {t:'Gibt es ein Leitthema?',s:'Eigenart, Hobbies, ein Bild.',d:'Manchmal hilft ein roter Faden — etwas, das diese Person repräsentiert. Ein Hobby, eine Farbe, ein Symbol, eine Jahreszeit, ein Ort.'},
+      {t:'Essen & Beisammensein',d:'Soll es nach der Feier etwas geben? Ein Buffet, ein gedeckter Tisch, ein Lieblingsessen, oder nur Kaffee und Kuchen? Wer organisiert das?'},
+      {t:'Raumgestaltung & Sitzordnung',d:'Wie soll der Raum wirken? Blumen, Fotos, Kerzen, Gegenstände? Sollen alle sitzen, oder gibt es Stehplätze? Was passt zu dieser Person?'},
+      {t:'Der passende letzte Ton',s:'Gedichte, Texte, Musik.',d:'Was soll klingen, wenn die Menschen gehen oder ankommen? Ein Lied, das sie liebte — ein Gedicht, das passt — ein Text, der trägt.'},
+      {t:'Abschiedsort',d:'Kirche, Kapelle, Friedhof, Natur, zu Hause, ein Lieblingsort? Was fühlt sich richtig an? Was hätte sie selbst gewählt?'},
+      {t:'Abschiedsart',s:'Humanistisch, religiös, oder ganz eigen.',d:'Erdbestattung, Urne, Seebestattung, Baum? Religiöse oder weltliche Feier? Was entspricht den Wünschen der Person und der Familie?'},
+      {t:'Wie viel Zeit gibt es?',d:'Ist der Zeitrahmen bereits festgelegt? Was ist realistisch? Wie viel Raum braucht diese Feier, um nicht zu hetzen?'},
+      {t:'Welche Stimmung soll entstehen?',d:'Still und würdevoll? Persönlich und warm? Darf auch gelacht werden? Was würde diese Person selbst wollen — und was brauchen die Trauernden?'},
+      {t:'Wie sähe der ideale Abschied aus?',d:'Wenn ihr ganz frei wählen könntet, ohne Einschränkungen — wie würde dieser Abschied aussehen? Was wäre das Schönste, das Ehrlichste?'},
+      {t:'Was soll die Feier bewirken?',d:'Soll sie trösten? Erinnern? Feiern? Loslassen ermöglichen? Gemeinschaft stärken? Vielleicht alles davon — aber was steht im Mittelpunkt?'}
+    ]},
+  {id:'zeremonie',label:'Zeremonie',kicker:'Schritt 3 · Zeremonien-Karten',type:'check',title:'Den Ablauf gestalten',desc:'Was soll bei der Feier passieren? Klick auf eine Karte, um zu sagen: „Das übernehme ich."',hint:'✦ Karte anklicken = „Das übernehme ich"',
+    intro:'Eine Abschiedsfeier hat eine innere Dramaturgie — einen Anfang, eine Mitte, einen Schluss. Dazwischen: Momente. Momente für Stille, für Worte, für Musik, für ein Lächeln, das diese Person wieder auftauchen lässt im Raum. Diese Karten zeigen dir, was möglich ist. Klick auf alles, wofür du dich zuständig fühlen möchtest — du musst nicht alles übernehmen, aber du darfst.',
+    cards:[
+      {t:'Musik zum Ankommen',s:'Empfängt die Trauernden.',d:'Musik gibt der Stille eine Form, bevor Worte kommen. Sie setzt den Ton für alles, was folgt.'},
+      {t:'Willkommen heißen',s:'Persönlich, geerdet.',d:'Jemand begrüßt die Anwesenden — persönlich, geerdet, auf Augenhöhe. Nicht formell, sondern menschlich.'},
+      {t:'Intro',s:'Warum sind wir hier?',d:'Eine kurze Einführung: Warum sind wir hier? Was war diese Person? Was trägt uns durch diese Stunde?'},
+      {t:'Vorbereitung',s:'Alles, was vorher erledigt sein muss.',d:'Technik, Blumen, Programmhefte, Absprachen mit dem Bestatter — alles, was vor der Feier organisiert werden muss.'},
+      {t:'Todesumstände',s:'Klarheit schafft Raum.',d:'Manchmal hilft es, kurz zu sagen, wie es war. Das beugt Gerüchten vor, gibt Klarheit — und nimmt dem Unaussprechlichen seine Macht.'},
+      {t:'Stille',s:'Kein Leeraum.',d:'Ein Moment des Innehaltens — bewusst und gemeinsam. Stille ist keine Leere. Sie ist voller Gegenwart.'},
+      {t:'Einstimmung',s:'Gedicht, Text, Impuls.',d:'Etwas, das den Raum öffnet — ein kurzer Text, ein Gedicht, ein Zitat, das diese Person kannte oder geliebt hat.'},
+      {t:'Ehren & Erinnern',s:'Nachruf, Bilder, Geschichten.',d:'Das Herz der Feier: Wer war diese Person? Nachruf, Fotos, persönliche Geschichten — das, was bleibt.'},
+      {t:'Abschiedsmoment',s:'Symbolische gemeinsame Handlung.',d:'Eine Handlung als Symbol: eine Kerze anzünden, eine Blume legen, etwas loslassen — gemeinsam, bewusst, ein letztes Mal.'},
+      {t:'Musik',s:'Raum zum Atmen.',d:'Musik als Pause zwischen den Worten. Sie gibt den Trauernden Raum, das Gehörte zu verarbeiten.'},
+      {t:'Rückkehr in die Gemeinschaft',s:'Der Übergang zurück ins Leben.',d:'Ein bewusster Moment, der die Feier abschließt und die Menschen zurück ins Leben entlässt — gemeinsam.'},
+      {t:'Eulogy / Gebet',s:'Je nach Wunsch und Tradition.',d:'Ein Gebet, ein Segen, ein persönliches Wort — je nach Tradition und Wunsch der Familie und der Verstorbenen.'},
+      {t:'Abschiedsworte',s:'Das letzte, was gesagt wird.',d:'Ein letzter Satz an die Verstorbene — ruhig, klar, liebevoll. Manchmal reichen wenige Worte.'},
+      {t:'Abschluss & Abrundung',s:'Vollständig, nicht abrupt.',d:'Die Feier kommt zu einem Ende, das sich rund anfühlt. Kein abrupter Schluss, sondern ein bewusstes Ausklingen.'},
+      {t:'Musik zum Ausklang',s:'Begleitet die Menschen hinaus.',d:'Ein letztes Lied — während die Menschen gehen. Es bleibt im Ohr und im Herz.'},
+      {t:'Raum für Gefühle',s:'Immer, zu jeder Zeit.',d:'Tränen, Lachen, Staunen, Erschöpfung — all das darf sein. Jemand, der darauf achtet, dass dieser Raum offen bleibt.'}
+    ]},
+  {id:'mitgestalten',label:'Mitgestalten',kicker:'Schritt 4 · Mitgestaltungs-Karten',type:'check',title:'Was du selbst tun kannst',desc:'Es gibt viele Möglichkeiten, sich einzubringen — jenseits von Blumen schicken und Beileidsbezeugungen.',hint:'✦ Karte anklicken = „Das möchte ich tun"',
+    intro:'Abschiede müssen nicht delegiert werden. Die meisten von uns sind nicht darauf vorbereitet worden, selbst dabei zu sein — aber wir können es. Auf diesen Karten siehst du, wie. Manche Möglichkeiten sind körperlich, manche organisatorisch, manche einfach: nur da sein. Klick auf das, wobei du dabei sein möchtest.',
+    cards:[
+      {t:'Miteinander',s:'Vor oder nach der Feier.',d:'Einen Ort und eine Zeit schaffen, wo Menschen beisammensein, reden und sich erinnern können — informell und ohne Programm.'},
+      {t:'Zeremonie aktiv mitgestalten',s:'Reden, lesen, singen.',d:'Selbst etwas vortragen, vorlesen, singen — oder einen konkreten Teil der Feier übernehmen. Du musst nicht perfekt sein.'},
+      {t:'Sarg / Urne ins Grab geben',s:'Das letzte Geleit.',d:'Eine der tiefsten Handlungen: der verstorbenen Person mit den eigenen Händen das letzte Geleit geben. Sehr intensiv — und sehr heilsam.'},
+      {t:'Abschiedsort gestalten',s:'Raum, Garten, Kapelle.',d:'Den Raum mit persönlichen Dingen schmücken — Fotos, Blumen, Gegenstände, Licht. Der Ort soll zu dieser Person passen.'},
+      {t:'Totenwache',s:'Zeit, bevor die Feier beginnt.',d:'Zeit mit der verstorbenen Person verbringen, bevor sie aufgebahrt wird oder die Feier beginnt. Manche tun das allein, manche gemeinsam.'},
+      {t:'Verstorbene vorbereiten',s:'Waschen, anziehen, segnen.',d:'Ein intimer, heiliger Akt: den Körper der Verstorbenen waschen, anziehen, segnen. Sehr alt, sehr menschlich — und möglich.'},
+      {t:'Erinnerungsspaziergang',s:'An Orte gehen, die zu ihr gehörten.',d:'Gemeinsam durch Orte gehen, die zu dieser Person gehörten — das Haus, den Lieblingspark, die Schule, das Café. Erinnerungen gehen mit.'},
+      {t:'Altar / Erinnerungsort bauen',s:'Zum Verweilen und Erinnern.',d:'Einen Platz gestalten mit Fotos, Gegenständen, Blumen, Kerzen — einen Ort zum Innehalten, Trauern und Erinnern, auch zu Hause.'},
+      {t:'Erinnerungsfeier organisieren',s:'Für alle, die nicht dabei sein konnten.',d:'Eine zweite, kleinere Feier für Menschen, die nicht zur Beerdigung kommen konnten — oder die später zusammenkommen wollen.'},
+      {t:'Ritual',s:'Etwas Wiederkehrendes.',d:'Etwas etablieren, das auch in einem Jahr noch gemacht werden kann: einen Ort besuchen, ein Lied hören, gemeinsam kochen — jährlich, absichtlich.'}
+    ]},
+  {id:'ideen',label:'Inspiration',kicker:'Schritt 5 · Inspirations-Karten',type:'check',title:'Konkrete Ideen',desc:'Ein Ideenpool — klick auf alles, was sich richtig anfühlt. Es sind Angebote, keine Pflichten.',hint:'✦ Karte anklicken = „Das gefällt mir"',
+    intro:'Manchmal braucht es nur eine kleine Idee, damit sich etwas öffnet. Diese Karten sind ein Angebot — kein vollständiges Programm, kein Muss. Nimm, was passt. Lass weg, was nicht passt. Und wenn du etwas siehst, das dich überrascht: vielleicht ist genau das die Idee, nach der ihr gesucht habt.',
+    cards:[
+      {t:'Stille',s:'Einen Moment bewusster Stille halten.',d:'Eine angekündigte, gemeinsam gehaltene Minute der Stille. Einfach, wirkungsvoll, tief.'},
+      {t:'Stille',s:'Raum — ohne Worte.',d:'Teile der Feier bewusst ohne Worte gestalten. Musik läuft, Menschen sitzen — die Stille wirkt.'},
+      {t:'Ritual',s:'Ein symbolisches Ritual gestalten.',d:'Etwas Gemeinsames, Körperliches: Erde werfen, Licht anzünden, etwas loslassen, etwas pflanzen.'},
+      {t:'Ritual',s:'Wiederkehrende Geste.',d:'Ein Ritual, das nicht endet: jedes Jahr dieselbe Handlung, derselbe Ort, dasselbe Lied. Erinnerung als Praxis.'},
+      {t:'Texte',s:'Gedicht, Brief, Lieblingstext vorlesen.',d:'Etwas Geschriebenes, das zu dieser Person passt — vorgelesen oder ausgelegt. Kein Text ist zu klein oder zu persönlich.'},
+      {t:'Blumensamen',s:'Etwas Lebendiges mitgeben.',d:'Jeder bekommt ein Tütchen Samen. Etwas, das wächst — als Zeichen dafür, dass etwas weitergeht.'},
+      {t:'Gebet',s:'Je nach Tradition und Wunsch.',d:'Ein überliefertes Gebet oder ein eigenes Wort — was immer zur Familie und zur Verstorbenen passt.'},
+      {t:'Elemente',s:'Feuer, Wasser, Luft, Erde.',d:'Die großen Symbole des Lebens: eine Kerze (Feuer), Wasser in einer Schale, Blätter im Wind, Erde auf dem Sarg. Uralte, universelle Sprache.'},
+      {t:'Tisch',s:'Mit persönlichen Dingen.',d:'Ein kleiner Altar aus persönlichen Gegenständen: ein Buch, Fotos, ein Lieblingsgegenstand, Blumen. Etwas Sichtbares, das sagt: Sie war hier.'},
+      {t:'Unterstützer / Helfer',s:'Besonders für die Kinder.',d:'Jemand, der speziell für die Kinder, ältere Menschen oder andere vulnerable Personen da ist — und darauf achtet, dass sie nicht allein sind.'},
+      {t:'Urne / Sarg gestalten',s:'Dekorieren, bemalen, beschriften.',d:'Gemeinsam mit Stiften beschriften, mit Blumen belegen, Fotos befestigen — eine letzte, greifbare Geste der Zugehörigkeit.'}
+    ]}
+];
+const STAGES_EN=[
+  {id:'remembering',label:'Remember',kicker:'Step 1 · Memory cards',type:'text',title:'Who was this person?',desc:'Write what comes to mind — memories, stories, images. There are no right or wrong answers.',hint:'✦ Click a question to write your answer',placeholder:'What comes to mind …',
+    intro:'Before we talk about the ceremony, I want to pause for a moment. This person lived — with stories, quirks, favourite moments, people they loved. The questions on these cards invite you to make that visible: for yourself, for your family, and for everyone who will be at this farewell. It doesn\'t need to be complete. Write what comes.',
+    cards:[
+      {t:'People',s:'Who was important and special?',d:'Who belonged to their life? Family, friends, neighbours, companions — people who shaped them, or for whom they mattered.'},
+      {t:'What made our relationship?',d:'Think of shared rituals, habits, moments. What was unique about your connection? What will you miss most?'},
+      {t:'Interests, hobbies, holidays',d:'What did they love to do? How did they spend their time when they could choose freely? What brought them joy?'},
+      {t:'Childhood memories',d:'What do you know about their childhood? Where did they grow up, what were they like as a child?'},
+      {t:'School days',d:'Which school did they attend? Were there favourite teachers, friends, formative experiences?'},
+      {t:'The funniest thing I remember …',d:'Laughter is part of grief. Which story makes you smile when you think of them? What moment was so typical of who they were?'},
+      {t:'Special moments',s:'Big ones and small ones.',d:'Is there a moment you will never forget? Some are grand, others small and ordinary — both count equally.'},
+      {t:'Family memories',d:'Christmas, birthdays, holidays, everyday evenings. What has stayed with you from those times together?'},
+      {t:'Who were they for others?',s:'Who were they for you?',d:'How would others describe them — as a parent, colleague, friend? And: who were they specifically for you?'},
+      {t:'What truly mattered?',d:'What drove them? What did they stand for, sacrifice for? What were their deepest values?'},
+      {t:'What are we grieving?',s:'What would we have loved to share?',d:'What remains unsaid? Which conversation would still have been important? What would you have loved to experience together?'},
+      {t:'What do we carry forward?',s:'What should people remember?',d:'What does this person leave us with? A value, an attitude, a gesture, a phrase that stays? What should those grieving today still know in ten years?'}
+    ]},
+  {id:'framework',label:'Framework',kicker:'Step 2 · Basis cards',type:'text',title:'Clarifying the framework',desc:'These questions help shape the practical and atmospheric foundations of the farewell.',hint:'✦ Click a question to write your answer',placeholder:'Your thoughts on this …',
+    intro:'Now that a picture of this person has begun to take shape, we can clarify the outer framework. Not as a checklist — but as an invitation. What does this farewell need in order to feel right? What would suit her? You don\'t need to have all the answers. Write what you think — that\'s where it begins.',
+    cards:[
+      {t:'Mourners',s:'Who should be there?',d:'Who should be invited? Are there people who need particular notification — or situations you are unsure about?'},
+      {t:'Is there a guiding theme?',s:'Character, hobbies, an image.',d:'Sometimes a thread helps — something that represents this person. A hobby, a colour, a symbol, a season, a place.'},
+      {t:'Food & gathering',d:'Should there be something after the service? A buffet, a shared table, a favourite dish, or just tea and cake? Who organises it?'},
+      {t:'Space & seating',d:'What should the space feel like? Flowers, photos, candles, objects? Should everyone be seated, or will there be space to stand and move?'},
+      {t:'The right final note',s:'Poems, texts, music.',d:'What should be heard as people arrive or leave? A song they loved, a poem that fits, a text that carries.'},
+      {t:'Place of farewell',d:'Church, chapel, cemetery, nature, home, a favourite place? What feels right? What might they have chosen?'},
+      {t:'Type of farewell',s:'Humanist, religious, or your own.',d:'Burial, cremation, sea burial, tree burial? Religious or secular? What reflects the wishes of the person and the family?'},
+      {t:'How much time is there?',d:'Is the timeframe already set? What is realistic? How much space does this farewell need — so it does not feel rushed?'},
+      {t:'What atmosphere should it have?',d:'Still and dignified? Personal and warm? Can there be laughter? What would they have wanted — and what do those grieving need?'},
+      {t:'What would the ideal farewell look like?',d:'If you could choose freely, without constraints — what would this farewell look like? What would be most honest, most beautiful?'},
+      {t:'What should the ceremony achieve?',d:'Should it comfort? Remember? Celebrate? Create space to let go? Strengthen community? Perhaps all of these — but what is at the centre?'}
+    ]},
+  {id:'ceremony',label:'Ceremony',kicker:'Step 3 · Ceremony cards',type:'check',title:'Shaping the ceremony',desc:'What should happen during the service? Click a card to say: "I will take this on."',hint:'✦ Click a card = "I will take this on"',
+    intro:'A farewell ceremony has an inner dramaturgy — a beginning, a middle, an end. And in between: moments. Moments for silence, for words, for music, for a smile that brings this person back into the room. These cards show you what\'s possible. Click on everything you\'d like to take responsibility for — you don\'t need to do it all, but you may.',
+    cards:[
+      {t:'Music as people arrive',s:'Sets the tone.',d:'Music gives silence a form before words begin. It sets the atmosphere for everything that follows.'},
+      {t:'Welcome',s:'Personal, grounded.',d:'Someone greets those present — personally, warmly, on a human level. Not formal, but real.'},
+      {t:'Introduction',s:'Why are we here?',d:'A short opening: why are we here? Who was this person? What carries us through this hour?'},
+      {t:'Preparation',s:'Everything that must be ready.',d:'Technology, flowers, programmes, coordination with the funeral director — everything that needs to be organised beforehand.'},
+      {t:'Circumstances of death',s:'Clarity creates space.',d:'Sometimes it helps to briefly say how it was. It prevents rumour, gives clarity — and takes some of the weight from the unspeakable.'},
+      {t:'Silence',s:'Not empty.',d:'A moment of stillness — deliberate and shared. Silence is not emptiness. It is full of presence.'},
+      {t:'Setting the tone',s:'Poem, text, impulse.',d:'Something that opens the room — a short text, a poem, a quote that this person knew or loved.'},
+      {t:'Honouring & remembering',s:'Eulogy, photos, stories.',d:'The heart of the ceremony: who was this person? Eulogy, photos, personal stories — what remains.'},
+      {t:'Farewell moment',s:'A shared symbolic act.',d:'An act as symbol: lighting a candle, placing a flower, releasing something — together, deliberately, one last time.'},
+      {t:'Music',s:'Room to breathe.',d:'Music as a pause between words. It gives those present time to absorb what was heard.'},
+      {t:'Return to community',s:'The transition back.',d:'A conscious moment that closes the ceremony and releases people back into life — together.'},
+      {t:'Eulogy / prayer',s:'As fits tradition and wishes.',d:'A prayer, a blessing, or a personal word — whatever fits the tradition and wishes of the family and the deceased.'},
+      {t:'Farewell words',s:'The last thing said.',d:'A final sentence to the deceased — quiet, clear, loving. Sometimes just a few words are enough.'},
+      {t:'Closing',s:'Complete, not abrupt.',d:'The ceremony comes to an end that feels whole. Not an abrupt stop, but a conscious fading.'},
+      {t:'Music as people leave',s:'Accompanies people out.',d:'A final song — as people leave. It stays in the ear and in the heart.'},
+      {t:'Space for feelings',s:'Always, at any time.',d:'Tears, laughter, wonder, exhaustion — all of it is allowed. Someone who ensures that space stays open.'}
+    ]},
+  {id:'contribute',label:'Contribute',kicker:'Step 4 · Contribution cards',type:'check',title:'What you can do yourself',desc:'There are many ways to be part of this — beyond sending flowers and condolences.',hint:'✦ Click a card = "I want to do this"',
+    intro:'Farewells don\'t have to be delegated. Most of us were never prepared to be truly present at a death — but we can be. These cards show you how. Some options are physical, some practical, some simply: being there. Click on whatever you want to be part of.',
+    cards:[
+      {t:'Being together',s:'Before or after.',d:'Creating a time and place where people can be together, talk, and remember — informally and without a programme.'},
+      {t:'Actively shape the ceremony',s:'Speak, read, sing.',d:'Delivering something yourself — a reading, a song, a personal story. Taking on a concrete part of the ceremony. You don't need to be perfect.'},
+      {t:'Lower the coffin / urn',s:'The final act of accompaniment.',d:'One of the deepest acts: giving the person you love their final escort with your own hands. Intense — and deeply healing.'},
+      {t:'Prepare the farewell space',s:'Room, garden, chapel.',d:'Decorating the space with personal objects — photos, flowers, candles, meaningful things. The place should reflect this person.'},
+      {t:'Death watch',s:'Time before the service begins.',d:'Spending time with the deceased before they are laid out or the service begins. Some do this alone, some together.'},
+      {t:'Prepare the deceased',s:'Washing, dressing, blessing.',d:'An intimate, sacred act: washing, dressing, blessing the body. Ancient, profoundly human — and possible.'},
+      {t:'Memory walk',s:'Go to places that belonged to them.',d:'Walking together through places that belonged to this person — their home, a favourite park, school, café. Memories walk with you.'},
+      {t:'Build an altar / memory space',s:'To pause and remember.',d:'Creating a space with photos, objects, flowers, candles — a place to pause, grieve and remember, including at home.'},
+      {t:'Organise a memorial',s:'For those who couldn\'t attend.',d:'A second, smaller gathering for people who could not come to the funeral — or who want to come together later.'},
+      {t:'Ritual',s:'Something recurring.',d:'Establishing something that can still be done a year from now: visiting a place, hearing a song, cooking together — annual, intentional.'}
+    ]},
+  {id:'ideas',label:'Inspiration',kicker:'Step 5 · Inspiration cards',type:'check',title:'Concrete ideas',desc:'A pool of ideas — click anything that feels right. These are offerings, not obligations.',hint:'✦ Click a card = "I like this idea"',
+    intro:'Sometimes all it takes is one small idea to open something up. These cards are an offering — not a complete programme, not an obligation. Take what fits. Leave what doesn\'t. And if something surprises you: that might be exactly the idea you were looking for.',
+    cards:[
+      {t:'Silence',s:'Hold a moment of deliberate silence.',d:'An announced, shared minute of silence. Simple, powerful, profound.'},
+      {t:'Silence',s:'Space — without words.',d:'Parts of the service deliberately without words. Music plays, people sit — the silence does its work.'},
+      {t:'Ritual',s:'Create a symbolic ritual.',d:'Something shared and physical: throwing earth, lighting a flame, releasing something, planting something.'},
+      {t:'Ritual',s:'A recurring gesture.',d:'A ritual that does not end: the same act, the same place, the same song — each year, on purpose.'},
+      {t:'Texts',s:'Read a poem or favourite passage.',d:'Something written that fits this person — read aloud or placed for people to find. No text is too small or too personal.'},
+      {t:'Flower seeds',s:'Give something living.',d:'Everyone receives a small packet of seeds. Something that grows — as a sign that something continues.'},
+      {t:'Prayer',s:'As fits tradition and wishes.',d:'A traditional prayer or a personal word — whatever fits the family and the person who has died.'},
+      {t:'Elements',s:'Fire, water, air, earth.',d:'The great symbols of life: a candle (fire), water in a bowl, leaves in the wind, earth on the coffin. Ancient, universal language.'},
+      {t:'A table',s:'With personal belongings.',d:'A small altar of personal objects: a book, photos, a favourite object, flowers. Something visible that says: she was here.'},
+      {t:'Supporters / helpers',s:'Especially for the children.',d:'Someone specifically there for children, older people, or others who may need extra care — watching that no one is alone.'},
+      {t:'Decorate the urn / coffin',s:'Draw, paint, write on it.',d:'Together: write messages, lay flowers, attach photos — a final, tangible gesture of belonging.'}
+    ]}
+];
+
+const STAGES=()=>LANG==='en'?STAGES_EN:STAGES_DE;
+const S={sessionId:null,deceased:'',myName:'',myId:null,stage:0,view:'karten'};
+let currentSession=null,activeRef=null,presenceRef=null,presenceInterval=null,pendingCode=null,prevSessionJson=null;
+const uid=()=>Math.random().toString(36).slice(2,10);
+const mkCode=()=>Math.random().toString(36).slice(2,8).toUpperCase();
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>');
+const tr=k=>T[LANG][k]||T.de[k];
+const avatarColor=name=>{const c=['#1e3d4f','#2d5568','#8B6B4A','#5B8080','#c17a52','#3a6b82'];let h=0;for(let ch of name)h=(h*31+ch.charCodeAt(0))&0xffff;return c[h%c.length];};
+
+function saveSession(sess){db.ref('sessions/'+sess.id).set(sess);}
+
+// Language
+window.setLang=function(lang){
+  LANG=lang;localStorage.setItem('ihy-lang',lang);
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.textContent.trim().toLowerCase().startsWith(lang==='de'?'d':'e')));
+  applyLang();
+  if(currentSession&&document.getElementById('screen-app').classList.contains('active')){
+    buildProcessBar();renderStage(S.stage,false);
+    if(S.view==='programm')renderProgramm();
+    if(S.view==='auswertung')renderAuswertung();
+  }
+};
+function applyLang(){
+  [['landing-sub','landingSub'],['btn-create','btnCreate'],['landing-or','landingOr'],['create-kicker','createKicker'],['create-h2','createH2'],['create-p','createP'],['lbl-deceased','lblDeceased'],['lbl-myname','lblMyname'],['btn-create-go','btnCreateGo'],['join-kicker','joinKicker'],['join-h2','joinH2'],['join-p-pre','joinPPre'],['lbl-joinname','lblJoinname'],['btn-join-go','btnJoinGo'],['modal-kicker','modalKicker'],['modal-h2','modalH2'],['modal-hint','modalHint'],['modal-close-btn','modalClose'],['back-create','back'],['back-join','back']].forEach(([id,k])=>{const el=document.getElementById(id);if(el)el.textContent=tr(k);});
+  [['vtab-karten','vtabCards'],['vtab-programm','vtabProg'],['vtab-auswertung','vtabAus']].forEach(([id,k])=>{const el=document.getElementById(id);if(el)el.textContent=tr(k);});
+}
+
+// Presence
+function startPresence(sid,myId,myName){
+  presenceRef=db.ref(`sessions/${sid}/presence/${myId}`);
+  const upd=()=>presenceRef.set({name:myName,t:Date.now()});
+  upd();presenceRef.onDisconnect().remove();
+  presenceInterval=setInterval(upd,20000);
+}
+let typingRef=null,typingTimeout=null;
+function setTyping(cardKey){
+  if(!S.sessionId||!S.myId)return;
+  typingRef=db.ref(`sessions/${S.sessionId}/typing/${S.myId}`);
+  typingRef.set({cardKey,name:S.myName,t:Date.now()});
+  clearTimeout(typingTimeout);typingTimeout=setTimeout(()=>clearTyping(),4000);
+}
+function clearTyping(){if(typingRef)typingRef.remove();typingRef=null;}
+
+function attachListener(sid){
+  if(activeRef)activeRef.off();
+  activeRef=db.ref('sessions/'+sid);
+  activeRef.on('value',snap=>{
+    if(!snap.exists())return;
+    const newSess=snap.val(),prevJson=prevSessionJson;
+    prevSessionJson=JSON.stringify(newSess);
+    const changed=prevJson&&prevJson!==prevSessionJson;
+    currentSession=newSess;
+    if(document.getElementById('screen-app').classList.contains('active')){
+      updatePresenceBar(newSess.presence||{});
+      if(S.view==='karten')renderStage(S.stage,changed);
+      if(S.view==='programm')renderProgramm();
+      if(S.view==='auswertung')renderAuswertung();
+      updateBadges();
+      if(changed)detectChanges(newSess,prevJson);
+    }
+  });
+}
+function detectChanges(newSess,prevJson){
+  if(!prevJson)return;
+  try{
+    const prev=JSON.parse(prevJson),stages=STAGES();
+    newSess.participants?.forEach(p=>{
+      if(p.id===S.myId)return;
+      const prevP=prev.participants?.find(x=>x.id===p.id),prevSel=prevP?.selections||{},newSel=p.selections||{};
+      Object.keys(newSel).forEach(key=>{
+        if(!prevSel[key]){
+          const[si,ci]=key.split('-').map(Number),card=stages[si]?.cards[ci];
+          if(!card)return;
+          showActivity(`${p.name} ${newSel[key].type==='check'?tr('takesOver'):tr('answered')}: ${card.t}`);
+        }
+      });
+    });
+  }catch(e){}
+}
+function showActivity(msg){
+  const feed=document.getElementById('activity-feed'),item=document.createElement('div');
+  item.className='activity-item';item.textContent=msg;feed.appendChild(item);
+  setTimeout(()=>item.remove(),3200);
+}
+function updatePresenceBar(presence){
+  const bar=document.getElementById('presence-bar'),now=Date.now();
+  const online=Object.values(presence).filter(p=>(now-p.t)<35000);
+  if(online.length<=1){bar.innerHTML='';return;}
+  bar.innerHTML=online.map(p=>`<div class="pres-avatar" title="${p.name}" style="background:${avatarColor(p.name)}">${p.name[0].toUpperCase()}<div class="dot"></div></div>`).join('');
+}
+
+window.go=function(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');};
+
+window.createSession=function(){
+  try{
+    const deceased=document.getElementById('c-deceased').value.trim(),myName=document.getElementById('c-myname').value.trim();
+    if(!deceased||!myName){showToast(tr('fillBoth'));return;}
+    const myId=uid(),sess={id:mkCode(),deceased,participants:[{id:myId,name:myName,selections:{}}],createdAt:Date.now()};
+    currentSession=sess;
+    db.ref('sessions/'+sess.id).set(sess).then(()=>{
+      console.log('Session saved');
+    }).catch(e=>{
+      alert('Firebase Fehler: '+e.message);
+    });
+    S.sessionId=sess.id;S.deceased=deceased;S.myName=myName;S.myId=myId;
+    localStorage.setItem('ihy-me',JSON.stringify({sessionId:sess.id,myId,myName}));
+    startPresence(sess.id,myId,myName);attachListener(sess.id);enterApp(true);
+  }catch(e){
+    alert('Fehler: '+e.message);
+  }
+};
+window.startJoin=async function(){
+  const code=document.getElementById('join-code').value.trim().toUpperCase();
+  if(!code){showToast(tr('enterCode'));return;}
+  showToast(tr('searching'));
+  const snap=await db.ref('sessions/'+code).get();
+  if(!snap.exists()){showToast(tr('notFound'));return;}
+  currentSession=snap.val();pendingCode=code;
+  document.getElementById('join-deceased').textContent=currentSession.deceased;
+  window.go('screen-join');
+};
+window.joinSession=async function(){
+  const myName=document.getElementById('j-myname').value.trim();
+  if(!myName){showToast(tr('enterName'));return;}
+  const snap=await db.ref('sessions/'+pendingCode).get();
+  if(!snap.exists()){showToast(tr('sessionGone'));return;}
+  const sess=snap.val();
+  let p=sess.participants?.find(x=>x.name.toLowerCase()===myName.toLowerCase()),myId;
+  if(p){myId=p.id;}else{myId=uid();if(!sess.participants)sess.participants=[];sess.participants.push({id:myId,name:myName,selections:{}});saveSession(sess);}
+  currentSession=sess;S.sessionId=sess.id;S.deceased=sess.deceased;S.myName=myName;S.myId=myId;
+  localStorage.setItem('ihy-me',JSON.stringify({sessionId:sess.id,myId,myName}));
+  startPresence(sess.id,myId,myName);attachListener(sess.id);enterApp(false);
+};
+
+function enterApp(showShare){
+  document.getElementById('hdr-title').textContent=tr('hdrForPre')+S.deceased;
+  document.getElementById('hdr-sub').textContent=tr('hdrSubPre')+S.myName;
+  document.getElementById('hdr-code').textContent=S.sessionId;
+  document.getElementById('modal-code').textContent=S.sessionId;
+  S.stage=0;S.view='karten';
+  buildProcessBar();applyLang();switchView('karten');renderStage(0,false);
+  window.go('screen-app');if(showShare)openModal();
+}
+function buildProcessBar(){
+  const stages=STAGES(),bar=document.getElementById('process-bar');
+  bar.innerHTML=stages.map((st,i)=>`${i>0?'<div class="pb-sep">›</div>':''}<div class="pb-step${S.stage===i?' active':''}" id="pb-${i}" onclick="goStage(${i})"><span class="pb-num">${i+1}</span>${st.label}<span class="pb-badge" id="pbb-${i}"></span></div>`).join('');
+  updateBadges();
+}
+
+window.goStage=function(si){renderStage(si,false);};
+function renderStage(si,animated){
+  S.stage=si;
+  document.querySelectorAll('.pb-step').forEach((el,i)=>el.classList.toggle('active',i===si));
+  const sess=currentSession,me=sess?.participants?.find(p=>p.id===S.myId);
+  if(!sess||!me)return;
+  const stages=STAGES(),stage=stages[si],typing=sess.typing||{};
+  const introHtml=stage.intro?`<div class="stage-intro"><div class="stage-intro-avatar">U</div><div class="stage-intro-body"><div class="stage-intro-name">Ulrike Reimann · emotionskultur.com</div><div class="stage-intro-text">${stage.intro}</div></div></div>`:'';
+  let html=`<div class="stage-head"><div class="stage-kicker">${stage.kicker}</div><h2>${stage.title}</h2><p>${stage.desc}</p><span class="stage-mode-hint">${stage.hint}</span></div>${introHtml}`;
+
+  if(stage.type==='text'){
+    html+='<div class="text-card-grid">';
+    stage.cards.forEach((card,ci)=>{
+      const key=`${si}-${ci}`,myVal=me.selections?.[key],myText=myVal?.type==='text'?myVal.value:'',answered=myText.length>0;
+      const typingHere=Object.values(typing).filter(tt=>tt.cardKey===key&&tt.name!==S.myName&&(Date.now()-tt.t)<6000);
+      // Show ALL other answers directly on the card
+      const others=sess.participants.filter(p=>p.id!==S.myId&&p.selections?.[key]?.type==='text'&&p.selections[key].value);
+      const preview=myText?myText.slice(0,90)+(myText.length>90?' …':''):'';
+      const typingHtml=typingHere.length?`<div class="typing-indicator"><div class="typing-dots"><span></span><span></span><span></span></div>${typingHere.map(tt=>tt.name).join(', ')} …</div>`:'';
+      // Others' answers shown inline
+      const othersHtml=others.length?`<div class="others-on-card">${others.map(o=>{const color=avatarColor(o.name);const txt=o.selections[key].value;return`<div class="other-answer-row"><div class="other-avatar-sm" style="background:${color}">${o.name[0].toUpperCase()}</div><div><div class="other-answer-name">${o.name}</div><div class="other-answer-text">${txt.slice(0,120)}${txt.length>120?' …':''}</div></div></div>`;}).join('')}</div>`:'';
+      html+=`<div class="text-card${answered?' answered':''}${typingHere.length?' other-typing':''}" id="tc-${key}">
+        <div class="text-card-header" onclick="toggleTC('${key}',${si},${ci})">
+          <div class="text-card-icon">${answered?'✓':(ci+1)}</div>
+          <div class="text-card-main">
+            <div class="text-card-q">${card.t}</div>${card.s?`<div class="text-card-sub-q">${card.s}</div>`:''}
+            ${preview?`<div class="text-card-preview">${preview}</div>`:''}
+            ${typingHtml}${othersHtml}
+          </div>
+          <div class="text-card-chevron">▼</div>
+        </div>
+        <div class="text-card-body">
+          ${card.d?`<div class="card-body-desc">${card.d}</div>`:''}
+          <textarea class="text-card-textarea" id="ta-${key}" placeholder="${stage.placeholder}" oninput="onTyping('${key}')" onblur="clearTypingLocal()">${myText}</textarea>
+          <div class="text-card-actions">
+            <button class="tc-cancel" onclick="toggleTC('${key}',${si},${ci})">${tr('close')}</button>
+            <button class="tc-save" onclick="saveText('${key}',${si},${ci})">${tr('saveBtn')}</button>
+          </div>
+        </div>
+      </div>`;
+    });
+    html+='</div>';
+  }else{
+    html+='<div class="check-card-grid">';
+    stage.cards.forEach((card,ci)=>{
+      const key=`${si}-${ci}`,isMine=me.selections?.[key]?.type==='check';
+      const others=sess.participants.filter(p=>p.id!==S.myId&&p.selections?.[key]?.type==='check');
+      const hasOthers=others.length>0;
+      const ownersHtml=(isMine||hasOthers)?`<div class="card-owners">${isMine?`<span class="owner-pill me">${S.myName}</span>`:''}${others.map(o=>`<span class="owner-pill">${o.name}</span>`).join('')}</div>`:'';
+      html+=`<div class="check-card${isMine?' mine':''}${!isMine&&hasOthers?' others-selected':''}" id="cc-${key}" onclick="toggleCheck('${key}',${si},${ci})">
+        <div class="check-card-title">${card.t}</div>
+        ${card.s?`<div class="check-card-sub">${card.s}</div>`:''}
+        ${card.d?`<div class="card-desc">${card.d}</div>`:''}
+        ${ownersHtml}
+        <div class="check-card-check"><svg viewBox="0 0 10 8"><polyline points="1,4 3.5,7 9,1"/></svg></div>
+      </div>`;
+    });
+    html+='</div>';
+  }
+  const stages2=STAGES();
+  html+='<div class="stage-nav">';
+  html+=si===0?`<button class="snav" disabled>←</button>`:`<button class="snav" onclick="goStage(${si-1})">← ${stages2[si-1].label}</button>`;
+  html+=si<stages2.length-1?`<button class="snav primary" onclick="goStage(${si+1})">${stages2[si+1].label} →</button>`:`<button class="snav primary" onclick="switchView('auswertung')">${tr('summaryLabel')} →</button>`;
+  html+='</div>';
+  document.getElementById('stage-body').innerHTML=html;
+  document.getElementById('stage-body').scrollTop=0;
+  updateBadges();
+}
+
+window.toggleTC=function(key,si,ci){const card=document.getElementById(`tc-${key}`);card.classList.toggle('open');if(card.classList.contains('open'))setTimeout(()=>document.getElementById(`ta-${key}`)?.focus(),50);};
+window.onTyping=function(key){setTyping(key);};
+window.clearTypingLocal=function(){clearTyping();};
+window.saveText=function(key,si,ci){
+  const ta=document.getElementById(`ta-${key}`);if(!ta)return;
+  const value=ta.value.trim(),sess=currentSession,me=sess.participants.find(p=>p.id===S.myId);
+  if(!me.selections)me.selections={};
+  if(value)me.selections[key]={type:'text',value};else delete me.selections[key];
+  clearTyping();saveSession(sess);showToast(value?tr('saved'):tr('removed'));renderStage(si,false);
+};
+window.toggleCheck=function(key,si,ci){
+  const sess=currentSession,me=sess.participants.find(p=>p.id===S.myId);
+  if(!me.selections)me.selections={};
+  const wasOn=me.selections[key]?.type==='check';
+  if(wasOn)delete me.selections[key];else me.selections[key]={type:'check'};
+  saveSession(sess);
+  const el=document.getElementById(`cc-${key}`);
+  if(el){el.classList.toggle('mine',!wasOn);el.classList.add('just-changed');setTimeout(()=>el.classList.remove('just-changed'),400);}
+  renderStage(si,false);
+};
+function updateBadges(){
+  const me=currentSession?.participants?.find(p=>p.id===S.myId);
+  STAGES().forEach((_,si)=>{
+    const n=me?Object.keys(me.selections||{}).filter(k=>k.startsWith(`${si}-`)).length:0;
+    const b=document.getElementById(`pbb-${si}`);if(b){b.textContent=n;b.classList.toggle('on',n>0);}
+  });
+}
+
+window.switchView=function(v){
+  S.view=v;
+  ['karten','programm','auswertung'].forEach(id=>{
+    document.getElementById(`vw-${id}`).style.display=v===id?(id==='karten'?'flex':'block'):'none';
+    document.getElementById(`vtab-${id}`).classList.toggle('active',v===id);
+  });
+  if(v==='programm')renderProgramm();if(v==='auswertung')renderAuswertung();
+};
+
+function renderProgramm(){
+  const sess=currentSession;if(!sess)return;
+  const presence=sess.presence||{},now=Date.now();
+  const onlineIds=new Set(Object.entries(presence).filter(([,p])=>(now-p.t)<35000).map(([id])=>id));
+  const allSel={};
+  sess.participants?.forEach(p=>Object.entries(p.selections||{}).forEach(([key,val])=>{if(!allSel[key])allSel[key]=[];allSel[key].push({name:p.name,isMe:p.id===S.myId});}));
+  const myTotal=Object.keys(sess.participants?.find(p=>p.id===S.myId)?.selections||{}).length;
+  let html=`<div class="prog-stats">
+    <div class="stat"><span class="stat-n">${sess.participants?.length||0}</span><span class="stat-l">${tr('participants')}</span></div>
+    <div class="stat-div"></div><div class="stat"><span class="stat-n">${onlineIds.size}</span><span class="stat-l">${tr('onlineNow')}</span></div>
+    <div class="stat-div"></div><div class="stat"><span class="stat-n">${myTotal}</span><span class="stat-l">${tr('yourEntries')}</span></div>
+    <button class="invite-btn" onclick="openModal()">${tr('shareCode')}</button>
+  </div>`;
+  html+=`<div class="sec-label">${tr('peopleLabel')}</div><div class="people-row">`;
+  sess.participants?.forEach(p=>{
+    const cnt=Object.keys(p.selections||{}).length,isOnline=onlineIds.has(p.id),color=avatarColor(p.name);
+    html+=`<div class="person-chip${isOnline?' online':''}"><div class="avatar" style="background:${color}">${p.name[0].toUpperCase()}</div>${p.name}${p.id===S.myId?tr('me'):''}${isOnline?'<div class="online-dot"></div>':''}${cnt?`<span class="person-cnt">${cnt}</span>`:''}</div>`;
+  });
+  html+='</div>';
+  const stages=STAGES();let hasProg=false;
+  [2,3,4].forEach(si=>{
+    const stage=stages[si],items=stage.cards.map((card,ci)=>({card,key:`${si}-${ci}`,owners:allSel[`${si}-${ci}`]||[]})).filter(x=>x.owners.length>0);
+    if(!items.length)return;hasProg=true;
+    html+=`<div class="prog-section"><div class="prog-sec-label">${stage.label}</div>`;
+    items.forEach(({card,owners})=>{html+=`<div class="prog-item"><div class="prog-item-text"><div class="prog-item-title">${card.t}</div>${card.s?`<div class="prog-item-sub">${card.s}</div>`:''}</div><div class="prog-pills">${owners.map(o=>`<span class="prog-pill${o.isMe?' me':''}">${o.name}</span>`).join('')}</div></div>`;});
+    html+='</div>';
+  });
+  if(!hasProg)html+=`<div class="empty-note">${tr('emptyProg')}</div>`;
+  document.getElementById('prog-body').innerHTML=html;
+}
+
+function renderAuswertung(){
+  const sess=currentSession;if(!sess)return;
+  const stages=STAGES();
+  let html=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;flex-wrap:wrap;gap:12px;">
+    <div><div style="font-family:-apple-system,sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--terra);margin-bottom:6px;">${tr('summaryLabel')}</div>
+    <h2 style="font-size:24px;font-weight:400;color:var(--petrol);">${tr('ausTitle')}${sess.deceased}</h2></div>
+    <button class="aus-print-btn" onclick="printAuswertung()">${tr('ausPrint')}</button>
+  </div>`;
+  let hasAny=false;
+  [0,1].forEach(si=>{
+    const stage=stages[si];
+    const answered=stage.cards.map((card,ci)=>{const key=`${si}-${ci}`;return{card,answers:(sess.participants?.map(p=>({name:p.name,isMe:p.id===S.myId,text:p.selections?.[key]?.value})).filter(a=>a.text)||[])};}).filter(x=>x.answers.length>0);
+    if(!answered.length)return;hasAny=true;
+    html+=`<div class="aus-section"><div class="aus-sec-label">${stage.label}</div>`;
+    answered.forEach(({card,answers})=>{
+      html+=`<div class="aus-item"><div class="aus-question">${card.t}</div>`;
+      answers.forEach(a=>{const color=avatarColor(a.name);html+=`<div class="aus-answer"><div class="aus-avatar" style="background:${color}">${a.name[0].toUpperCase()}</div><div><div class="aus-author${a.isMe?' me':''}">${a.name}${a.isMe?tr('me'):''}</div><div class="aus-text">${esc(a.text)}</div></div></div>`;});
+      html+='</div>';
+    });
+    html+='</div>';
+  });
+  [2,3,4].forEach(si=>{
+    const stage=stages[si];
+    const selected=stage.cards.map((card,ci)=>{const key=`${si}-${ci}`;return{card,owners:(sess.participants?.filter(p=>p.selections?.[key]?.type==='check').map(p=>({name:p.name,isMe:p.id===S.myId}))||[])};}).filter(x=>x.owners.length>0);
+    if(!selected.length)return;hasAny=true;
+    html+=`<div class="aus-section"><div class="aus-sec-label">${stage.label}</div><div class="aus-check-grid">`;
+    selected.forEach(({card,owners})=>{html+=`<div class="aus-check-pill"><span>${card.t}</span>${owners.map(o=>`<span class="pill-name">${o.name}</span>`).join('')}</div>`;});
+    html+='</div></div>';
+  });
+  if(!hasAny)html+=`<div class="empty-note">${tr('emptyAus')}</div>`;
+  document.getElementById('aus-body').innerHTML=html;
+}
+
+window.printAuswertung=function(){
+  const sess=currentSession;if(!sess)return;const stages=STAGES();
+  let body=`<style>body{font-family:Georgia,serif;color:#1e3d4f;max-width:680px;margin:48px auto;padding:24px}h1{font-size:22px;font-weight:400;margin-bottom:4px;color:#1e3d4f}.sub{color:#999;font-size:14px;font-style:italic;margin-bottom:36px}h2{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c17a52;margin:28px 0 10px;padding-bottom:6px;border-bottom:1px solid #e8e0d5}.item{background:#f0ebe3;border:1px solid #e8e0d5;border-radius:10px;padding:14px 18px;margin-bottom:8px}.q{font-size:15px;margin-bottom:12px;color:#1e3d4f}.ans{display:flex;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #d8cfc3}.ans:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}.name{font-family:-apple-system,sans-serif;font-size:11px;color:#999;margin-bottom:3px}.text{font-size:14px;line-height:1.8;color:#3a5060;white-space:pre-wrap}.check-grid{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.check-pill{font-family:-apple-system,sans-serif;font-size:12px;background:#f0e4d8;border-radius:8px;padding:5px 10px;color:#1e3d4f}footer{margin-top:48px;border-top:1px solid #e8e0d5;padding-top:14px;font-size:11px;color:#bbb;font-family:-apple-system,sans-serif}</style>
+  <h1>${tr('ausTitle')}${sess.deceased}</h1><div class="sub">emotionskultur.com · in your hands</div>`;
+  [0,1].forEach(si=>{const stage=stages[si];const answered=stage.cards.map((card,ci)=>({card,answers:(sess.participants?.map(p=>({name:p.name,text:p.selections?.[`${si}-${ci}`]?.value})).filter(a=>a.text)||[])})).filter(x=>x.answers.length>0);if(!answered.length)return;body+=`<h2>${stage.label}</h2>`;answered.forEach(({card,answers})=>{body+=`<div class="item"><div class="q">${card.t}</div>`;answers.forEach(a=>{body+=`<div class="ans"><div><div class="name">${a.name}</div><div class="text">${a.text}</div></div></div>`;});body+='</div>';});});
+  [2,3,4].forEach(si=>{const stage=stages[si];const sel=stage.cards.map((card,ci)=>({card,owners:(sess.participants?.filter(p=>p.selections?.[`${si}-${ci}`]?.type==='check').map(p=>p.name)||[])})).filter(x=>x.owners.length>0);if(!sel.length)return;body+=`<h2>${stage.label}</h2><div class="check-grid">`;sel.forEach(({card,owners})=>{body+=`<div class="check-pill">${card.t} — ${owners.join(', ')}</div>`;});body+='</div>';});
+  body+=`<footer>Ulrike Reimann · www.emotionskultur.com</footer>`;
+  const w=window.open('','_blank');w.document.write(`<!DOCTYPE html><html><head><title>${tr('ausTitle')}${sess.deceased}</title></head><body>${body}</body></html>`);w.document.close();w.print();
+};
+
+window.openModal=function(){document.getElementById('modal').classList.add('open');};
+window.closeModal=function(){document.getElementById('modal').classList.remove('open');};
+window.copyCode=function(){if(navigator.clipboard)navigator.clipboard.writeText(S.sessionId);const el=document.getElementById('copied-msg');el.textContent=tr('copiedMsg');setTimeout(()=>{el.textContent='';},2200);};
+window.showToast=function(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);};
+
+applyLang();
+</script>
+</body>
+</html>
