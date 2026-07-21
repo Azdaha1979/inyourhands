@@ -496,7 +496,7 @@ const STAGES_EN=[
     intro:'Farewells don\'t have to be delegated. Most of us were never prepared to be truly present at a death — but we can be. These cards show you how. Some options are physical, some practical, some simply: being there. Click on whatever you want to be part of.',
     cards:[
       {t:'Being together',s:'Before or after.',d:'Creating a time and place where people can be together, talk, and remember — informally and without a programme.'},
-      {t:'Actively shape the ceremony',s:'Speak, read, sing.',d:'Delivering something yourself — a reading, a song, a personal story. Taking on a concrete part of the ceremony. You don't need to be perfect.'},
+      {t:'Actively shape the ceremony',s:'Speak, read, sing.',d:'Delivering something yourself — a reading, a song, a personal story. Taking on a concrete part of the ceremony. You don\'t need to be perfect.'},
       {t:'Lower the coffin / urn',s:'The final act of accompaniment.',d:'One of the deepest acts: giving the person you love their final escort with your own hands. Intense — and deeply healing.'},
       {t:'Prepare the farewell space',s:'Room, garden, chapel.',d:'Decorating the space with personal objects — photos, flowers, candles, meaningful things. The place should reflect this person.'},
       {t:'Death watch',s:'Time before the service begins.',d:'Spending time with the deceased before they are laid out or the service begins. Some do this alone, some together.'},
@@ -618,9 +618,8 @@ window.go=function(id){document.querySelectorAll('.screen').forEach(s=>s.classLi
 
 window.createSession=function(){
   try{
-    alert('Button funktioniert! Formular wird verarbeitet...');
     const deceased=document.getElementById('c-deceased').value.trim(),myName=document.getElementById('c-myname').value.trim();
-    if(!deceased||!myName){alert('Bitte beide Felder ausfüllen: Name der/des Verstorbenen UND dein Name.');return;}
+    if(!deceased||!myName){alert('Bitte beide Felder ausfüllen.');return;}
     const myId=uid(),sess={id:mkCode(),deceased,participants:[{id:myId,name:myName,selections:{}}],createdAt:Date.now()};
     currentSession=sess;
     db.ref('sessions/'+sess.id).set(sess).then(()=>{
